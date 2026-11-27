@@ -44,6 +44,25 @@ add_darling_swift_library(AppIntents
 	FLAGS ${overlay_shims}
 	LIBRARIES Foundation)
 
+# SwiftUI: written for Darling from the public SwiftUI and SwiftUICore interfaces (declarations only) and the
+# documentation; @frozen types keep the interface's layouts. Views are rendered into AppKit views by NSHostingView.
+file(GLOB SWIFTUI_SOURCES "${OVERLAYS}/SwiftUI/*.swift")
+add_darling_swift_library(SwiftUI
+	FRAMEWORK
+	SOURCES ${SWIFTUI_SOURCES}
+	MODULES Foundation AppKit CoreGraphics os Dispatch CoreFoundation ObjectiveC Darwin
+	FLAGS ${overlay_shims}
+	LIBRARIES AppKit Foundation QuartzCore)
+
+# WidgetKit: the app side of Control Center controls (ControlCenter, ControlInfo), written for Darling from the
+# public interface; there is no Control Center, so the app has no controls there.
+add_darling_swift_library(WidgetKit
+	FRAMEWORK
+	SOURCES "${OVERLAYS}/WidgetKit/WidgetKit.swift"
+	MODULES Foundation Dispatch CoreFoundation ObjectiveC Darwin
+	FLAGS ${overlay_shims}
+	LIBRARIES Foundation)
+
 add_darling_swift_library(Compression
 	SOURCES "${OVERLAYS}/Compression/Compression.swift"
 	MODULES Foundation Dispatch CoreFoundation ObjectiveC Darwin
