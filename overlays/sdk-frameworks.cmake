@@ -35,6 +35,15 @@ add_darling_swift_library(DeveloperToolsSupport
 	FLAGS ${overlay_shims}
 	LIBRARIES Foundation)
 
+# AppIntents: written for Darling from the framework's public Swift interface and documentation (the part Microsoft
+# Teams uses: intents, app enums, app shortcuts); Darling has no Siri or Shortcuts to run them.
+add_darling_swift_library(AppIntents
+	FRAMEWORK
+	SOURCES "${OVERLAYS}/AppIntents/AppIntents.swift"
+	MODULES Foundation Dispatch CoreFoundation ObjectiveC Darwin
+	FLAGS ${overlay_shims}
+	LIBRARIES Foundation)
+
 add_darling_swift_library(Compression
 	SOURCES "${OVERLAYS}/Compression/Compression.swift"
 	MODULES Foundation Dispatch CoreFoundation ObjectiveC Darwin
